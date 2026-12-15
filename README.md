@@ -49,11 +49,9 @@ claude plugin install nerdquest@nerdquest
 Hier im Repo ändern, Version in `plugins/nerdquest/.claude-plugin/plugin.json` anheben, pushen. Alle Projekte bekommen es beim nächsten Plugin-Update.
 
 ## Cloud-Threads (Claude-Projekte)
-Projekt-Threads laufen in der Cloud, dort ist das Plugin nicht installiert. Jedes Projekt aus der Vorlage hat deshalb den Hook `.claude/hooks/nerdquest-cloud.sh`: Er holt dieses Repo beim Sitzungsstart als Dateien (dafür muss es öffentlich sein) und gibt Grundregeln und Skill-Pfade aus. Auf dem Mac, wo das Plugin installiert ist, tut er nichts. Fällt alles aus, greift das „Sicherheitsnetz“ in der `CLAUDE.md`.
-
-### Setup-Skript der Cloud-Umgebung
-Projekt-Threads starten, bevor das Repo ausgecheckt ist; der Projekt-Hook läuft dort nicht. Verlässlich ist das Setup-Skript der Cloud-Umgebung (läuft vor dem Start von Claude):
+Projekt-Threads laufen in der Cloud und starten, bevor das Repo ausgecheckt ist; Hooks aus dem Repo laufen dort nicht. Das Plugin kommt deshalb über das **Setup-Skript der Cloud-Umgebung** (claude.ai → Claude Code → Umgebungen), es läuft vor dem Start von Claude:
 ```bash
 claude plugin marketplace add DerJojo11/nerdquest-plugin || true
 claude plugin install nerdquest@nerdquest || true
 ```
+Der Plugin-Hook findet `design/projekt.json` auch eine Ebene unter dem Startordner. Fällt alles aus, greift das „Sicherheitsnetz“ in der `CLAUDE.md`.
