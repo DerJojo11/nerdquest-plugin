@@ -1,0 +1,11 @@
+{
+  "name": "nerdquest",
+  "owner": { "name": "DerJojo11" },
+  "plugins": [
+    {
+      "name": "nerdquest",
+      "source": "./plugins/nerdquest",
+      "description": "Arbeitsweise für nerdquest-Projekte: Monorepo mit Hub in design/, GitHub Issues, Design im Claude-Canvas"
+    }
+  ]
+}

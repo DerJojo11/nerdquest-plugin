@@ -1,0 +1,11 @@
+{
+  "name": "{{NAME}}",
+  "repo": "{{REPO}}",
+  "beschreibung": "{{BESCHREIBUNG}}",
+  "plattformen": {{PLATTFORMEN}},
+  "module": {{MODULE}},
+  "produktversion": "1.0",
+  "designSystem": null,
+  "canvas": {},
+  "eingerichtet": "{{DATUM}}"
+}

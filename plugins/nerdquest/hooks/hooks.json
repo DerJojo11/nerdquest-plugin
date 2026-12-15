@@ -1,0 +1,13 @@
+{
+  "description": "nerdquest: gibt beim Sitzungsstart die Grundregeln aus, aber nur in einem nerdquest-Projekt (Ordner design/ mit projekt.json)",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/sitzung.sh\"", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}

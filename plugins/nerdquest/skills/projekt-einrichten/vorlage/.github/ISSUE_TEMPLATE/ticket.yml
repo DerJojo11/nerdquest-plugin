@@ -1,0 +1,36 @@
+name: Ticket
+description: Eine Aufgabe für Claude oder mich
+body:
+  - type: textarea
+    id: ziel
+    attributes:
+      label: Ziel
+      description: Was soll danach anders sein, und warum?
+    validations:
+      required: true
+  - type: textarea
+    id: akzeptanz
+    attributes:
+      label: Akzeptanzkriterien
+      description: Je Kriterium eine Checkbox. Prüfbar formulieren.
+      value: |
+        - [ ] 
+    validations:
+      required: true
+  - type: input
+    id: design
+    attributes:
+      label: Design
+      description: Feature und Produktversion, z. B. liste@1.0 (leer, wenn ohne Design)
+  - type: dropdown
+    id: modul
+    attributes:
+      label: Modul
+      options: [ios, android, web, design, sonstiges]
+    validations:
+      required: true
+  - type: textarea
+    id: hinweise
+    attributes:
+      label: Hinweise
+      description: Betroffene Dateien, Randfälle, Links

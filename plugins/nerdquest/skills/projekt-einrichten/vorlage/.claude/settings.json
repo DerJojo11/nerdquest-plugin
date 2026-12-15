@@ -1,0 +1,6 @@
+{
+  "extraKnownMarketplaces": {
+    "nerdquest": { "source": { "source": "github", "repo": "DerJojo11/nerdquest-plugin" } }
+  },
+  "enabledPlugins": { "nerdquest@nerdquest": true }
+}
