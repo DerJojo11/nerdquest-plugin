@@ -3,8 +3,8 @@
 
 Vorhandene Dateien werden NIE überschrieben, nur gemeldet. Mehrfach aufrufbar.
 
-  python3 projekt_anlegen.py <repo-ordner> --name "Wunschzettel" --repo DerJojo11/wunschzettel \
-      --beschreibung "Kleine Wunschlisten-App" --plattformen app,web --module ios,android,web
+  python3 projekt_anlegen.py <repo-ordner> --name "Beispiel-App" --repo example-owner/example-app \
+      --beschreibung "Kurze Beschreibung in einem Satz" --plattformen app,web --module ios,android,web
 """
 import argparse, datetime, json, pathlib, shutil, sys
 

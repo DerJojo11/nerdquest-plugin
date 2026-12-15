@@ -1,7 +1,7 @@
 #!/bin/sh
 # Legt Labels und den ersten Meilenstein S-01 in einem GitHub-Repo an. Mehrfach aufrufbar:
 # vorhandene Labels und Meilensteine bleiben, wie sie sind.
-#   sh einrichten.sh <owner/repo> [modul ...]     z. B. sh einrichten.sh DerJojo11/wunschzettel ios android web
+#   sh einrichten.sh <owner/repo> [modul ...]     z. B. sh einrichten.sh example-owner/example-app ios android web
 set -u
 repo=${1:?owner/repo fehlt}; shift
 R="repos/$repo"
