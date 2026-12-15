@@ -17,10 +17,20 @@ Ein Issue ist bereit, wenn
 2. kein Label `status:blockiert`,
 3. bei Label `design` auch `design:abgenommen` gesetzt ist.
 
-Nicht bereit: nicht anfangen, im Issue kommentieren, was fehlt.
+Nicht bereit: nicht anfangen, im Issue kommentieren, was fehlt. Fehlt nur die Design-Abnahme, zusätzlich die Abnahme vorlegen (nächster Abschnitt).
+
+## Design-Abnahme vorlegen
+Wenn ein Issue nur an der fehlenden Design-Abnahme hängt, nicht einfach stoppen, sondern mir die Abnahme vorlegen:
+1. Feature und Version bestimmen: Zeile `Design:` im Issue, sonst `produktversion` in `design/projekt.json` und das passende Feature unter `design/features/`.
+2. Link zum Canvas mit der Seite der Version nennen (aus `feature.md`, z. B. `…#page-v1-0`) und den Stand aus `feature.md`.
+3. Offene Kommentar-Threads im Canvas auflisten, je einer Zeile mit Screen und Frage. Wenn ich sie nicht lesen kann, sagen, dass ich die Kommentare im Canvas prüfen soll.
+4. Fragen: „Nimmst du `<feature>@<version>` ab, oder soll ich erst etwas ändern?“
+5. Antwort „abgenommen“: Abnahme nach dem Skill `nerdquest:design` durchführen (Stand in `feature.md`, Label `design:abgenommen` an alle Issues des Features, Zeile `Design:` im Issue), dann mit dem Issue weitermachen.
+   Antwort mit Änderungswünschen: Änderungen nach `nerdquest:design` einarbeiten und erneut vorlegen. Das Issue bleibt bis zur Abnahme liegen.
+6. Ohne ausdrückliche Abnahme von mir nie `design:abgenommen` setzen, auch nicht, wenn keine Kommentare offen sind.
 
 ## Umsetzen („Mach #12“)
-1. Issue lesen, Bereitschaft prüfen.
+1. Issue lesen, Bereitschaft prüfen. Fehlt nur die Design-Abnahme: vorlegen (siehe oben), sonst stoppen.
 2. Label `status:in-arbeit` setzen.
 3. Branch `feature/<nr>-<kurzname>` bzw. `fix/<nr>-<kurzname>` von `main`.
 4. Bei Architektur, Auth, Zahlungen, Datenbankregeln: erst kurzen Plan als Kommentar ins Issue.

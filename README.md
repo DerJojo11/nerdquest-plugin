@@ -13,7 +13,7 @@ Claude-Code-Plugin für die Arbeitsweise in allen nerdquest-Projekten:
 | Hook beim Sitzungsstart | gibt in Projekten mit `design/projekt.json` die [Grundregeln](plugins/nerdquest/regeln/grundregeln.md) aus |
 | Skill `projekt-einrichten` | neues Projekt anlegen oder ein bestehendes nachziehen |
 | Skill `design` | Regeln für Design-System, Canvas, Versionen, Plattformen, Kommentare |
-| Skill `ticket` | Regeln für Issues, Bereitschaft, Branches, PRs |
+| Skill `ticket` | Regeln für Issues, Bereitschaft, Design-Abnahme vorlegen, Branches, PRs |
 | `scripts/` | Vorlage kopieren, Labels/Meilenstein anlegen, Kontrast prüfen, Design System aus `tokens.json` erzeugen |
 
 ## Einbinden
