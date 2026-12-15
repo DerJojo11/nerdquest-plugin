@@ -50,5 +50,6 @@ Legt Labels und Meilenstein `S-01` an; Vorhandenes bleibt.
 
 ## Ein bestehendes Projekt nachziehen
 Gleiche Schritte. Besonders:
+- `.claude/hooks/nerdquest-cloud.sh`, den `SessionStart`-Eintrag in `.claude/settings.json` und den Abschnitt „Sicherheitsnetz“ der `CLAUDE.md` aus der Vorlage übernehmen: Damit bekommen Cloud-Threads (Claude-Projekte) die Regeln, auch ohne installiertes Plugin.
 - Alte Ordner (z. B. ein früherer Hub) nicht löschen; in `design/` übernehmen und mich fragen, ob der alte Ort weg kann.
 - Tickets aus einem anderen System: erst fragen, dann als Issues anlegen, alte ID als Zeile im Text.

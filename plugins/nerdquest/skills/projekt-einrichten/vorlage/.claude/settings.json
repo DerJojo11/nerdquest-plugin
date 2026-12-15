@@ -1,6 +1,25 @@
 {
   "extraKnownMarketplaces": {
-    "nerdquest": { "source": { "source": "github", "repo": "DerJojo11/nerdquest-plugin" } }
+    "nerdquest": {
+      "source": {
+        "source": "github",
+        "repo": "DerJojo11/nerdquest-plugin"
+      }
+    }
   },
-  "enabledPlugins": { "nerdquest@nerdquest": true }
+  "enabledPlugins": {
+    "nerdquest@nerdquest": true
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/nerdquest-cloud.sh\""
+          }
+        ]
+      }
+    ]
+  }
 }
