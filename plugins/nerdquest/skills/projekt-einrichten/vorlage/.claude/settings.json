@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/nerdquest-cloud.sh\""
+            "command": "sh \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/nerdquest-cloud.sh\""
           }
         ]
       }
