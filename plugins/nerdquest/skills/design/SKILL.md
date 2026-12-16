@@ -1,6 +1,6 @@
 ---
 name: design
-description: Regeln für Design-Arbeit in einem nerdquest-Projekt – Design-System aus design/design-system/tokens.json, ein Canvas je Feature in Claude mit einer Seite je Produktversion und einer Reihe je Plattform, Kommentare auf der laufenden Seite einarbeiten, Release sperrt die Seite. Laden vor jeder Arbeit unter design/, an einem Design-Canvas oder Design System in Claude und bei jedem Design-Kommentar.
+description: Regeln für Design-Arbeit in einem nerdquest-Projekt – Design-System aus design/design-system/tokens.json, ein Canvas je Feature in Claude mit einer Seite je Produktversion und einer Reihe je Plattform, Kommentare auf der laufenden Seite einarbeiten, Release sperrt die Seite; neue Features kreativ in drei Varianten, Apple- und Material-Richtlinien, Prüfliste vor der Abnahme. Laden vor jeder Arbeit unter design/, an einem Design-Canvas oder Design System in Claude und bei jedem Design-Kommentar.
 ---
 
 # Design (nerdquest:design)
@@ -26,6 +26,8 @@ description: Regeln für Design-Arbeit in einem nerdquest-Projekt – Design-Sys
 
 ## Plattformen
 
+- Plattform-Regeln (Apple, Material, Web): `richtlinien.md` in diesem Skill-Ordner lesen, bevor ein Screen entsteht.
+
 - Plattformen stehen in `projekt.json` → `plattformen`, z. B. `["app", "web"]`. **„app“ heißt iOS und Android mit demselben Design.** Einen eigenen Screen für `ios` oder `android` nur, wo sich die Plattform wirklich anders verhält (Navigation, Teilen, Systemdialoge) – dann im Dateinamen vermerken (`Teilen-ios.dc.html`).
 - **Auf jeder Seite eine Reihe je Plattform**, gleiche Screens untereinander:
   - Reihe „App“: 390 × 844, y = 0
@@ -45,6 +47,34 @@ description: Regeln für Design-Arbeit in einem nerdquest-Projekt – Design-Sys
 - Sprache `lang="de"`, echte `<button>`, `<a href>`, `<input>` mit `<label>`, Ziele ≥ 44 px, Text ≥ 4,5:1, keine Emojis, keine gefakten Statusleisten.
 - Screens untereinander verlinken (`<a href="Liste.dc.html">`), `is_interactive: true`, damit man sie im Abspielmodus durchklicken kann.
 - Neuer Canvas: Link in `projekt.json` → `canvas.<feature>` und in `feature.md`.
+
+## Neues Feature: kreativ entwerfen
+
+Bei einem neuen Feature oder Screen nicht die erste naheliegende Lösung bauen, sondern **drei Varianten** nebeneinander auf der laufenden Seite (eigene Spalte je Variante, Notiz darüber):
+1. **Nah am Bestand** – nutzt vorhandene Muster der App, kleinster Schritt.
+2. **Mutiger** – gleiche Aufgabe, stärkere Hierarchie, eine auffällige Idee (z. B. großes Bild, ungewöhnliche Anordnung, Bewegung als Hinweis).
+3. **Anderer Ablauf** – die Aufgabe anders lösen (weniger Schritte, andere Reihenfolge, Geste statt Knopf).
+
+Je Variante eine Zeile: Idee, was sie besser macht, was sie kostet.
+
+Kreativ heißt hier: Aufbau, Hierarchie, Ablauf, Bewegung, Mikro-Interaktionen, leere Zustände, Illustration und Texte. **Keine Standard-Optik:** jede Variante hat eine klare Richtung, statt alles gleich wichtig zu machen. Die Tokens bleiben fest; braucht eine Idee eine neue Farbe oder Komponente, als Vorschlag markieren (siehe Design-System).
+
+Ich wähle oder mische. Danach nur noch die gewählte Variante weiterführen, die anderen vom Board nehmen (bleiben in der Versionsgeschichte).
+
+Bei Änderungen an einem bestehenden Screen oder bei Kommentaren keine Varianten, außer ich frage danach.
+
+## Prüfliste vor der Abnahme
+
+Erst wenn alles erfüllt ist, das Design zur Abnahme vorlegen; was nicht erfüllt ist, mit Grund nennen.
+- [ ] Nur Tokens aus `tokens.json` und Komponenten aus `komponenten.md`; Neues als Vorschlag markiert
+- [ ] Kontrast: `kontrast.py` meldet für die verwendeten Paare „ok“ (Text 4,5:1, große Schrift und Symbole 3:1)
+- [ ] Trefferflächen ≥ 44 pt (Android 48 dp)
+- [ ] Hell und dunkel; große Schrift bricht das Layout nicht
+- [ ] Zustände: leer, laden, Fehler, ohne Netz
+- [ ] Plattform-Verhalten nach `richtlinien.md` (Zurück, Systemleisten, Teilen, sichere Ränder)
+- [ ] Bewegung sparsam und mit „Bewegung reduzieren“ abschaltbar
+- [ ] Zerstörerische Aktionen rot und mit Bestätigung oder Rückgängig
+- [ ] Screens verlinkt und im Abspielmodus durchklickbar
 
 ## Kommentare
 
