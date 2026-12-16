@@ -12,12 +12,13 @@ Frag nur, was du nicht aus dem Repo ablesen kannst:
 - Name und ein Satz, worum es geht
 - Plattformen: `app` (iOS + Android, ein Design), `web`, anderes
 - Module = Code-Ordner (z. B. `ios`, `android`, `web`); bei einem bestehenden Repo aus den Ordnern ablesen und bestätigen lassen
+- Arbeitszweig: Branch, von dem Features abzweigen und gegen den PRs laufen. Standard `main`; arbeitet das Repo mit `develop` als Staging, dann `develop`
 - Design-System: Gibt es schon Farben, Schrift, Logo (Code, Figma, Bilder)? Wenn nein: Stimmung in drei Worten und eine Akzentfarbe
 
 ## 2. Dateien anlegen
 ```bash
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/projekt_anlegen.py" . --name "<Name>" --repo <owner>/<repo> \
-  --beschreibung "<ein Satz>" --plattformen app,web --module ios,android,web
+  --beschreibung "<ein Satz>" --plattformen app,web --module ios,android,web [--arbeitszweig develop]
 ```
 Das Skript meldet Dateien, die schon da waren. Die gleichst du **von Hand** an (z. B. eine vorhandene `CLAUDE.md`: Projektbesonderheiten behalten, gemeinsame Regeln streichen, weil sie aus dem Plugin kommen).
 

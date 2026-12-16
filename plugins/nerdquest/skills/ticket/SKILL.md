@@ -32,10 +32,11 @@ Wenn ein Issue nur an der fehlenden Design-Abnahme hängt, nicht einfach stoppen
 ## Umsetzen („Mach #12“)
 1. Issue lesen, Bereitschaft prüfen. Fehlt nur die Design-Abnahme: vorlegen (siehe oben), sonst stoppen.
 2. Label `status:in-arbeit` setzen.
-3. Branch `feature/<nr>-<kurzname>` bzw. `fix/<nr>-<kurzname>` von `main`.
+3. Branch `feature/<nr>-<kurzname>` bzw. `fix/<nr>-<kurzname>` vom Arbeitszweig: `arbeitszweig` aus `design/projekt.json`, fehlt das Feld, `main`.
 4. Bei Architektur, Auth, Zahlungen, Datenbankregeln: erst kurzen Plan als Kommentar ins Issue.
 5. Umsetzen, Tests und Build des Moduls laufen lassen.
-6. PR gegen `main` mit der PR-Vorlage, erste Zeile `Fixes #<nr>`. Label `status:in-arbeit` → `status:review`.
+6. PR gegen den Arbeitszweig mit der PR-Vorlage, erste Zeile `Fixes #<nr>`. Label `status:in-arbeit` → `status:review`.
+   Ist der Arbeitszweig nicht `main`, schließt GitHub das Issue erst, wenn der Arbeitszweig nach `main` gemergt wird (Release). Bis dahin bleibt es offen mit `status:review`.
 7. **Nie selbst mergen.**
 
 ## Sprint

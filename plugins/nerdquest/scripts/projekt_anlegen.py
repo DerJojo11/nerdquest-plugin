@@ -4,7 +4,7 @@
 Vorhandene Dateien werden NIE überschrieben, nur gemeldet. Mehrfach aufrufbar.
 
   python3 projekt_anlegen.py <repo-ordner> --name "Beispiel-App" --repo example-owner/example-app \
-      --beschreibung "Kurze Beschreibung in einem Satz" --plattformen app,web --module ios,android,web
+      --beschreibung "Kurze Beschreibung in einem Satz" --plattformen app,web --module ios,android,web [--arbeitszweig develop]
 """
 import argparse, datetime, json, pathlib, shutil, sys
 
@@ -19,6 +19,7 @@ def main() -> int:
     a.add_argument("--beschreibung", default="")
     a.add_argument("--plattformen", default="app,web")
     a.add_argument("--module", default="")
+    a.add_argument("--arbeitszweig", default="main", help="Branch, von dem Features abzweigen und gegen den PRs laufen")
     x = a.parse_args()
 
     ziel = pathlib.Path(x.ziel).resolve()
@@ -33,6 +34,7 @@ def main() -> int:
         "{{DATUM}}": datetime.date.today().isoformat(),
         "{{PLATTFORMEN}}": json.dumps([p for p in x.plattformen.split(",") if p]),
         "{{MODULE}}": json.dumps({m: f"{m}/" for m in module}),
+        "{{ARBEITSZWEIG}}": x.arbeitszweig,
     }
     neu, da = [], []
     for quelle in sorted(VORLAGE.rglob("*")):

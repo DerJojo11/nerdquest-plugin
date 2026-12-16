@@ -4,6 +4,7 @@
   "beschreibung": "{{BESCHREIBUNG}}",
   "plattformen": {{PLATTFORMEN}},
   "module": {{MODULE}},
+  "arbeitszweig": "{{ARBEITSZWEIG}}",
   "produktversion": "1.0",
   "designSystem": null,
   "canvas": {},
