@@ -35,6 +35,7 @@ def main() -> int:
         "{{PLATTFORMEN}}": json.dumps([p for p in x.plattformen.split(",") if p]),
         "{{MODULE}}": json.dumps({m: f"{m}/" for m in module}),
         "{{ARBEITSZWEIG}}": x.arbeitszweig,
+        "{{MODUL_OPTIONEN}}": ", ".join((module or ["app"]) + ["design", "sonstiges"]),
     }
     neu, da = [], []
     for quelle in sorted(VORLAGE.rglob("*")):
